@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#11131a">
+  <meta name="description" content="Interface Atlas — a practical encyclopedia and interactive laboratory for interface design, UX patterns, and motion.">
+  <title>Interface Atlas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Interface Atlas home">
+        <span class="brand-mark">IA</span><span><b>INTERFACE</b><small>ATLAS / FIELD NOTES</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="discover"><span class="nav-icon">⌕</span> Discover <kbd>/</kbd></button>
+      <button class="nav-item" data-view="playground"><span class="nav-icon">◉</span> Motion lab</button>
+      <button class="nav-item" data-view="saved"><span class="nav-icon">☆</span> Saved entries <span class="nav-count" id="saved-count">0</span></button>
+      <div class="side-label category-label">COLLECTIONS</div>
+      <div id="category-nav" class="category-nav"></div>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div><span>LOCAL ATLAS</span><span class="version">v0.1</span>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumbs"><span>ATLAS</span><i>/</i><b id="crumb">DISCOVER</b></div>
+        <div class="top-actions"><span class="build-tag">FIELD EDITION <b>01</b></span><button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">◐</button></div>
+      </header>
+
+      <section class="view active" id="view-discover">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> A WORKING REFERENCE LIBRARY</div>
+            <h1>Understand the<br><em>interface.</em></h1>
+            <p class="hero-desc">A growing field guide to the patterns, principles, motion, and mechanics behind the software we use — and the interfaces we want to build.</p>
+            <div class="hero-meta"><span><b id="entry-total">20</b> FIELD NOTES</span><span class="meta-divider"></span><span>12 COLLECTIONS PLANNED</span><span class="meta-divider"></span><span>BUILT TO EXPERIMENT</span></div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+            <div class="orbit-core"><span>IA</span><small>INTERACTION<br>STUDIES</small></div>
+            <span class="orbit-label label-one">MOTION / 01</span><span class="orbit-label label-two">BEHAVIOR / 02</span><span class="orbit-label label-three">SYSTEMS / 03</span>
+          </div>
+        </div>
+        <div class="section-heading">
+          <div><div class="eyebrow">THE INDEX</div><h2>Explore the collection<span class="heading-period">.</span></h2></div>
+          <span class="result-count" id="result-count">20 entries</span>
+        </div>
+        <div class="toolbar">
+          <label class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search patterns, principles, behaviors..." autocomplete="off"><kbd>/</kbd></label>
+          <select id="sort-select" aria-label="Sort entries"><option value="az">A–Z</option><option value="category">Category</option><option value="new">Recently added</option></select>
+        </div>
+        <div class="filter-row" id="filter-row"><button class="filter-chip selected" data-filter="All">All entries</button></div>
+        <div class="entry-grid" id="entry-grid"></div>
+        <div class="empty-state hidden" id="empty-state"><div class="empty-symbol">⌕</div><h3>No matching field notes</h3><p>Try another term or clear the category filter.</p><button class="text-button" id="clear-filters">Clear filters →</button></div>
+      </section>
+
+      <section class="view" id="view-detail">
+        <button class="back-link" id="back-to-index">← BACK TO INDEX</button>
+        <div id="detail-content"></div>
+      </section>
+
+      <section class="view" id="view-playground">
+        <div class="eyebrow"><span class="eyebrow-line"></span> INTERACTIVE LABORATORY / 001</div>
+        <h1 class="page-title">Motion <em>lab.</em></h1>
+        <p class="page-intro">Tune the forces behind a spring animation. Change the parameters, drag the object, and observe how the response changes.</p>
+        <div class="lab-layout">
+          <div class="lab-main">
+            <div class="lab-stage-card">
+              <div class="stage-top"><span>LIVE SIMULATION</span><span class="live-indicator"><i></i> RUNNING LOCALLY</span></div>
+              <div class="stage" id="spring-stage">
+                <div class="stage-track"><div class="track-line"></div><div class="track-target"></div><div class="spring-object" id="spring-object" tabindex="0" role="button" aria-label="Animated spring object. Press Enter to replay."><span></span></div></div>
+                <div class="stage-labels"><span>ORIGIN</span><span>TARGET</span></div>
+                <div class="stage-hint">DRAG THE OBJECT OR PRESS TO REPLAY</div>
+              </div>
+              <div class="stage-controls"><button class="primary-button" id="replay-spring">↻ Replay motion</button><button class="quiet-button" id="reset-spring">Reset</button><label class="motion-check"><input type="checkbox" id="show-trail" checked> Show trail</label></div>
+            </div>
+            <div class="lab-explain">
+              <div class="eyebrow">THE MODEL</div>
+              <h3>A spring is a relationship, not a duration.</h3>
+              <p>Instead of specifying exactly how long an object takes to move, a spring responds to force. Stiffness pulls toward the target; damping removes energy; mass resists acceleration. The result can be interrupted and retargeted without losing the sense of physical continuity.</p>
+              <div class="equation">m · ẍ + c · ẋ + k · (x − target) = 0</div>
+            </div>
+          </div>
+          <aside class="lab-controls">
+            <div class="control-panel">
+              <div class="panel-title"><span>PARAMETERS</span><span class="panel-index">A / 03</span></div>
+              <div class="range-control"><div><label for="stiffness">Stiffness</label><output id="stiffness-value">170</output></div><input type="range" id="stiffness" min="40" max="400" value="170" step="5"><small>How strongly the spring pulls toward its target.</small></div>
+              <div class="range-control"><div><label for="damping">Damping</label><output id="damping-value">22</output></div><input type="range" id="damping" min="2" max="45" value="22" step="1"><small>How quickly oscillation loses energy.</small></div>
+              <div class="range-control"><div><label for="mass">Mass</label><output id="mass-value">1</output></div><input type="range" id="mass" min="0.3" max="3" value="1" step="0.1"><small>How much the object resists acceleration.</small></div>
+              <div class="range-control"><div><label for="velocity">Initial velocity</label><output id="velocity-value">0</output></div><input type="range" id="velocity" min="-1200" max="1200" value="0" step="50"><small>Momentum carried into the animation.</small></div>
+              <div class="preset-block"><label>QUICK PRESETS</label><div class="preset-buttons"><button data-preset="soft">Soft</button><button data-preset="balanced" class="chosen">Balanced</button><button data-preset="snappy">Snappy</button><button data-preset="bouncy">Bouncy</button></div></div>
+            </div>
+            <div class="readout-panel"><div class="panel-title"><span>LIVE READOUT</span><span class="panel-index">B / 03</span></div><div class="readout-grid"><div><small>RESPONSE</small><b id="response-type">Underdamped</b></div><div><small>SETTLE TIME</small><b id="settle-time">—</b></div></div><p id="response-note">The object overshoots before settling.</p></div>
+          </aside>
+        </div>
+        <div class="lab-footnote">EXPERIMENTAL MODEL · Simplified numerical simulation for learning, not a platform-identical physics engine.</div>
+      </section>
+
+      <section class="view" id="view-saved">
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL INDEX</div><h1 class="page-title">Saved <em>notes.</em></h1><p class="page-intro">Keep the patterns you want to revisit. Saved entries stay in this browser using local storage.</p>
+        <div class="entry-grid" id="saved-grid"></div><div class="empty-state" id="saved-empty"><div class="empty-symbol">☆</div><h3>Your index is empty</h3><p>Save a field note using the bookmark icon on any entry.</p><button class="text-button" data-goto="discover">Explore the collection →</button></div>
+      </section>
+
+      <footer class="footer"><span>INTERFACE ATLAS <b>·</b> AN OPEN-ENDED STUDY</span><span>BUILT FOR CURIOSITY, NOT CONVENTION.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
