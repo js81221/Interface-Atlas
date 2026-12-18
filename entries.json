@@ -1,0 +1,690 @@
+[
+  {
+    "id": "spring-physics",
+    "title": "Spring Physics",
+    "category": "Motion & Physics",
+    "classification": "Established",
+    "aliases": [
+      "spring animation",
+      "damped spring",
+      "physics-based motion"
+    ],
+    "summary": "A motion model that moves an element toward a target using spring force, mass, and damping rather than a fixed-duration tween.",
+    "behavior": "The element accelerates toward its target, may overshoot, and settles according to the relationship between stiffness, damping, and mass. Gesture velocity can be carried into the animation so the response feels continuous.",
+    "when": "Use for draggable objects, sheets, cards, toggles, and transitions where interruption or retargeting should feel natural. Avoid adding bounce to every interface element.",
+    "tradeoffs": [
+      "Naturally handles interruption and changing targets.",
+      "Can preserve gesture momentum.",
+      "Poorly tuned springs feel wobbly or sluggish.",
+      "Needs reduced-motion alternatives."
+    ],
+    "accessibility": "Offer reduced-motion behavior; do not make completion or meaning depend on seeing the movement. Keep controls operable without dragging.",
+    "implementation": "Integrate the damped spring equation over time: m·ẍ + c·ẋ + k(x − target) = 0. Tune stiffness (k), damping (c), and mass (m); use initial velocity from the gesture when available.",
+    "related": [
+      "Elastic Overscroll",
+      "Inertial Scrolling",
+      "Gesture Velocity",
+      "Damping"
+    ],
+    "sources": [
+      {
+        "label": "Android: Spring animation",
+        "url": "https://developer.android.com/develop/ui/views/animations/spring-animation"
+      },
+      {
+        "label": "Android: Physics-based animation overview",
+        "url": "https://developer.android.com/develop/ui/views/animations/overview"
+      },
+      {
+        "label": "Apple Human Interface Guidelines: Motion",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/motion"
+      }
+    ]
+  },
+  {
+    "id": "elastic-overscroll",
+    "title": "Elastic Overscroll",
+    "category": "Motion & Physics",
+    "classification": "Platform-specific",
+    "aliases": [
+      "rubber banding",
+      "rubber-band overscroll"
+    ],
+    "summary": "A bounded surface yields slightly when a user scrolls or drags beyond its normal limits, then returns to its resting position.",
+    "behavior": "Movement becomes increasingly resistant near the boundary. On release, the surface springs back. The effect communicates that the content has reached an edge without abruptly stopping.",
+    "when": "Useful for scroll containers, carousels, pull interactions, and draggable panels. Keep the displacement restrained and avoid implying that more content exists beyond the boundary.",
+    "tradeoffs": [
+      "Makes boundaries feel tangible.",
+      "Can make touch interactions feel forgiving.",
+      "Can be disorienting if exaggerated or repeated excessively."
+    ],
+    "accessibility": "Respect reduced-motion preferences. Do not use elastic movement as the only indication that a boundary has been reached.",
+    "implementation": "Apply a nonlinear resistance curve to out-of-bounds drag distance, then use a damped spring to return to the valid range.",
+    "related": [
+      "Spring Physics",
+      "Inertial Scrolling",
+      "Gesture Feedback"
+    ],
+    "sources": [
+      {
+        "label": "Apple Human Interface Guidelines: Motion",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/motion"
+      },
+      {
+        "label": "Android: Spring animation",
+        "url": "https://developer.android.com/develop/ui/views/animations/spring-animation"
+      }
+    ]
+  },
+  {
+    "id": "inertial-scrolling",
+    "title": "Inertial Scrolling",
+    "category": "Motion & Physics",
+    "classification": "Established",
+    "aliases": [
+      "fling",
+      "momentum scrolling"
+    ],
+    "summary": "Content continues moving after the user releases a scroll gesture, gradually slowing under simulated friction.",
+    "behavior": "The release velocity becomes the starting velocity of the scroll. Friction reduces speed over time until movement stops or a boundary is reached.",
+    "when": "Use in scrollable lists, galleries, and carousels. Tune friction to content density and platform expectations.",
+    "tradeoffs": [
+      "Preserves the feeling of direct manipulation.",
+      "Makes long content faster to traverse.",
+      "Too much momentum reduces precision and can cause motion discomfort."
+    ],
+    "accessibility": "Provide keyboard and other non-gesture scrolling. Respect reduced motion where applicable and avoid trapping focus in moving content.",
+    "implementation": "Estimate release velocity, then apply a friction model or platform-native fling behavior. Clamp or spring at content boundaries.",
+    "related": [
+      "Spring Physics",
+      "Elastic Overscroll",
+      "Gesture Velocity"
+    ],
+    "sources": [
+      {
+        "label": "Android: Fling animation",
+        "url": "https://developer.android.com/develop/ui/views/animations/fling-animation"
+      },
+      {
+        "label": "Android animation overview",
+        "url": "https://developer.android.com/develop/ui/views/animations/overview"
+      }
+    ]
+  },
+  {
+    "id": "shared-element",
+    "title": "Shared-Element Transition",
+    "category": "Transitions",
+    "classification": "Established",
+    "aliases": [
+      "hero transition",
+      "matched geometry effect"
+    ],
+    "summary": "A visual element appears to travel between two interface states, helping users understand that the destination is a continuation of the source.",
+    "behavior": "The source representation is coordinated with a destination representation. Size, position, shape, and sometimes content interpolate while the surrounding interface changes.",
+    "when": "Useful when opening an image, product, profile, or content card into a detail view. Reserve it for meaningful continuity, not every navigation event.",
+    "tradeoffs": [
+      "Preserves spatial context.",
+      "Can make navigation feel coherent.",
+      "Complex layouts, scrolling, and interrupted transitions require careful handling."
+    ],
+    "accessibility": "Provide a reduced-motion alternative such as a short fade. Ensure focus moves to the destination and does not follow decorative moving elements.",
+    "implementation": "Use native matched-geometry/shared-transition APIs or coordinate transform, size, clipping, and opacity between source and destination states.",
+    "related": [
+      "Shape Morphing",
+      "Masked Reveal",
+      "Focus Staging"
+    ],
+    "sources": [
+      {
+        "label": "Apple Human Interface Guidelines: Motion",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/motion"
+      }
+    ]
+  },
+  {
+    "id": "masked-reveal",
+    "title": "Masked Reveal",
+    "category": "Transitions",
+    "classification": "Established",
+    "aliases": [
+      "clip reveal",
+      "wipe reveal"
+    ],
+    "summary": "A new surface or piece of content is exposed through a moving clipping boundary rather than simply fading into view.",
+    "behavior": "A mask expands, contracts, or travels across the content. The reveal can originate from the initiating control or from a meaningful focal point.",
+    "when": "Use for contextual panels, image transitions, and progressive disclosure. Avoid when it delays access to important information.",
+    "tradeoffs": [
+      "Creates a clear sense of spatial origin.",
+      "Can reinforce hierarchy and context.",
+      "Large masks and blur can be expensive on lower-powered devices."
+    ],
+    "accessibility": "Keep content available to assistive technology at the correct state; offer reduced-motion alternatives.",
+    "implementation": "Animate clip-path, a mask layer, or a platform-native clipping shape. Prefer transform and opacity when a complex mask is too costly.",
+    "related": [
+      "Shared-Element Transition",
+      "Shape Morphing",
+      "Origin-Aware Menu"
+    ],
+    "sources": [
+      {
+        "label": "Web.dev: Animations overview",
+        "url": "https://web.dev/articles/animations-overview"
+      },
+      {
+        "label": "Apple Human Interface Guidelines: Motion",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/motion"
+      }
+    ]
+  },
+  {
+    "id": "shape-morphing",
+    "title": "Shape Morphing",
+    "category": "Transitions",
+    "classification": "Established",
+    "aliases": [
+      "morphing",
+      "container transform"
+    ],
+    "summary": "A component changes its silhouette between states, such as a rounded button expanding into a panel.",
+    "behavior": "Corner radii, bounds, and sometimes internal layout interpolate so the interface feels like one object changing form.",
+    "when": "Useful for compact-to-expanded controls, search fields, floating action buttons, and card-to-detail transitions.",
+    "tradeoffs": [
+      "Creates strong visual continuity.",
+      "Can make state changes easier to follow.",
+      "Complex morphs can distract or become visually muddy."
+    ],
+    "accessibility": "Do not rely on shape alone to communicate state. Respect reduced motion and ensure the expanded state is reachable without animation.",
+    "implementation": "Animate bounds and corner radii together; coordinate child content with opacity, scale, or layout transitions.",
+    "related": [
+      "Shared-Element Transition",
+      "Masked Reveal",
+      "Button-to-Progress"
+    ],
+    "sources": [
+      {
+        "label": "Apple Human Interface Guidelines: Motion",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/motion"
+      }
+    ]
+  },
+  {
+    "id": "staggered-animation",
+    "title": "Staggered Animation",
+    "category": "Motion & Physics",
+    "classification": "Established",
+    "aliases": [
+      "cascade animation",
+      "sequenced entrance"
+    ],
+    "summary": "A group of elements animates with small delays between items, creating a readable sequence rather than one simultaneous burst.",
+    "behavior": "Items enter or change state in an ordered cascade. The delay can communicate grouping, direction, or hierarchy.",
+    "when": "Use sparingly for lists, dashboards, onboarding, and newly revealed groups. Avoid delaying access to controls or long cascades on repeated visits.",
+    "tradeoffs": [
+      "Helps establish hierarchy and grouping.",
+      "Can make dense screens feel more composed.",
+      "Adds total motion and perceived waiting time."
+    ],
+    "accessibility": "Provide reduced-motion behavior and ensure all content is present and usable immediately, even if decorative entrances are skipped.",
+    "implementation": "Use a short, consistent stagger token and animate opacity/transform. Avoid per-item layout animation when the list is large.",
+    "related": [
+      "Focus Staging",
+      "Skeleton Handoff",
+      "Motion Tokens"
+    ],
+    "sources": [
+      {
+        "label": "Apple Human Interface Guidelines: Motion",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/motion"
+      },
+      {
+        "label": "Web.dev: Animations overview",
+        "url": "https://web.dev/articles/animations-overview"
+      }
+    ]
+  },
+  {
+    "id": "success-pulse",
+    "title": "Success Pulse",
+    "category": "Microinteractions",
+    "classification": "Emerging",
+    "aliases": [
+      "confirmation pulse",
+      "success feedback"
+    ],
+    "summary": "A restrained pulse or shape change confirms that an action completed, often paired with a label, color, or haptic signal.",
+    "behavior": "A control may compress on press, transition to a progress state, then briefly pulse or transform into a success mark before settling.",
+    "when": "Use for saves, submissions, and lightweight confirmations. The state should remain understandable after the animation ends.",
+    "tradeoffs": [
+      "Makes completion feel immediate and tangible.",
+      "Can reduce uncertainty after an action.",
+      "Can become noisy if every minor interaction pulses."
+    ],
+    "accessibility": "Pair motion with text or semantic state. Do not use color or animation alone. Keep haptics optional and respect reduced motion.",
+    "implementation": "Model the interaction as explicit states: idle → pressed → pending → success/error. Keep the final state persistent after the transient effect.",
+    "related": [
+      "Button-to-Progress",
+      "Haptic Feedback",
+      "Toggle Squash"
+    ],
+    "sources": [
+      {
+        "label": "Apple Human Interface Guidelines: Motion",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/motion"
+      }
+    ]
+  },
+  {
+    "id": "button-to-progress",
+    "title": "Button-to-Progress",
+    "category": "Microinteractions",
+    "classification": "Emerging",
+    "aliases": [
+      "morphing submit button",
+      "loading button"
+    ],
+    "summary": "The initiating button changes into a progress indicator and then a success or error state, keeping feedback anchored to the action.",
+    "behavior": "The button may compress, narrow, or morph into a progress indicator. Completion changes it into a persistent result state or restores the original action.",
+    "when": "Use for operations with a meaningful wait, such as saving or submitting. Do not use for operations so fast that the transition itself creates delay.",
+    "tradeoffs": [
+      "Keeps context attached to the initiating action.",
+      "Communicates pending and completed states.",
+      "Can cause layout shifts if surrounding space is not reserved."
+    ],
+    "accessibility": "Expose pending and result states to assistive technology; disable duplicate submissions; do not communicate status only visually.",
+    "implementation": "Use a finite-state machine and reserve the component's footprint. Animate transform/opacity or shape, not surrounding layout unnecessarily.",
+    "related": [
+      "Success Pulse",
+      "Shape Morphing",
+      "Skeleton Handoff"
+    ],
+    "sources": [
+      {
+        "label": "Web.dev: Animations overview",
+        "url": "https://web.dev/articles/animations-overview"
+      }
+    ]
+  },
+  {
+    "id": "origin-aware-menu",
+    "title": "Origin-Aware Menu",
+    "category": "Navigation & Menus",
+    "classification": "Emerging",
+    "aliases": [
+      "anchored menu transition",
+      "contextual menu origin"
+    ],
+    "summary": "A menu opens from the control or location that invoked it, visually connecting the menu to its source.",
+    "behavior": "The menu's scale, position, or clipping origin is tied to the triggering element. The transition helps explain where the menu came from and what it applies to.",
+    "when": "Useful for contextual actions, overflow menus, popovers, and compact toolbars. Avoid dramatic travel across large distances.",
+    "tradeoffs": [
+      "Preserves spatial context.",
+      "Can improve the relationship between trigger and menu.",
+      "Requires careful collision handling near screen edges."
+    ],
+    "accessibility": "Menu must also open through keyboard activation, expose correct semantics, and place focus predictably.",
+    "implementation": "Measure the trigger bounds, calculate a safe menu placement, and animate from the trigger's visual origin to the final menu bounds.",
+    "related": [
+      "Masked Reveal",
+      "Kebab Menu",
+      "Focus Staging"
+    ],
+    "sources": [
+      {
+        "label": "Apple Human Interface Guidelines: Motion",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/motion"
+      }
+    ]
+  },
+  {
+    "id": "focus-staging",
+    "title": "Focus Staging",
+    "category": "UX & Attention",
+    "classification": "Established",
+    "aliases": [
+      "dim surroundings",
+      "spotlight focus"
+    ],
+    "summary": "The interface temporarily reduces emphasis on surrounding content so the active task or object becomes easier to identify.",
+    "behavior": "Background content may dim, blur, or become inert while a dialog, focused task, or selected object receives visual priority.",
+    "when": "Use for modal tasks, onboarding guidance, and complex editing contexts. Avoid obscuring information users need to complete the task.",
+    "tradeoffs": [
+      "Clarifies task focus.",
+      "Can reduce competing visual noise.",
+      "Overuse makes interfaces feel fragmented and can hide context."
+    ],
+    "accessibility": "Manage focus, provide a clear exit, and avoid blur as the only distinction. Ensure contrast remains sufficient.",
+    "implementation": "Use an overlay or scrim and explicit focus management. Prefer a simple dim layer over expensive full-screen blur.",
+    "related": [
+      "Modal Dialog",
+      "Origin-Aware Menu",
+      "Progressive Disclosure"
+    ],
+    "sources": [
+      {
+        "label": "Apple Human Interface Guidelines: Motion",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/motion"
+      }
+    ]
+  },
+  {
+    "id": "hick-law",
+    "title": "Hick–Hyman Law",
+    "category": "UX & Attention",
+    "classification": "Research-backed",
+    "aliases": [
+      "Hick's Law",
+      "choice reaction time"
+    ],
+    "summary": "The time required to choose among alternatives generally increases with the number and complexity of choices.",
+    "behavior": "More choices can increase decision time, but the relationship depends on how predictable, familiar, and meaningfully grouped the options are.",
+    "when": "Use to reason about menus, onboarding choices, settings, and action density. It is not a rule that every menu must contain a fixed maximum number of items.",
+    "tradeoffs": [
+      "Encourages clear grouping and progressive disclosure.",
+      "Helps identify overloaded choice points.",
+      "Can be misapplied as a simplistic item-count rule."
+    ],
+    "accessibility": "Do not hide essential actions behind unnecessary layers. Keep labels clear and navigation consistent.",
+    "implementation": "Reduce uncertainty through meaningful categories, clear labels, sensible defaults, and progressive disclosure rather than merely deleting options.",
+    "related": [
+      "Fitts's Law",
+      "Progressive Disclosure",
+      "Navigation Hierarchy"
+    ],
+    "sources": [
+      {
+        "label": "Nielsen Norman Group: Hick's Law",
+        "url": "https://www.nngroup.com/articles/hick-law/"
+      }
+    ]
+  },
+  {
+    "id": "fitts-law",
+    "title": "Fitts's Law",
+    "category": "UX & Attention",
+    "classification": "Research-backed",
+    "aliases": [
+      "target size law",
+      "pointing time"
+    ],
+    "summary": "The time to acquire a target depends on its size and distance; larger, closer targets are generally faster to select.",
+    "behavior": "Small or distant targets demand more precise pointer or touch movement. Target size and spacing influence acquisition time.",
+    "when": "Use when designing touch targets, toolbar controls, primary actions, and frequently used commands.",
+    "tradeoffs": [
+      "Supports more usable target sizing and placement.",
+      "Useful for comparing target layouts.",
+      "Does not account for every context, motor ability, or visual search demand."
+    ],
+    "accessibility": "Provide adequately sized targets and spacing, and avoid placing critical actions too close together.",
+    "implementation": "Increase hit area without necessarily increasing visual size; position frequent actions within comfortable reach.",
+    "related": [
+      "Hick–Hyman Law",
+      "Touch Target",
+      "Gesture Alternatives"
+    ],
+    "sources": [
+      {
+        "label": "Nielsen Norman Group: Fitts's Law",
+        "url": "https://www.nngroup.com/articles/fitts-law/"
+      }
+    ]
+  },
+  {
+    "id": "reduced-motion",
+    "title": "Reduced Motion",
+    "category": "Accessibility",
+    "classification": "Established",
+    "aliases": [
+      "prefers-reduced-motion",
+      "motion sensitivity"
+    ],
+    "summary": "An accessibility preference that asks interfaces to reduce nonessential movement and animation.",
+    "behavior": "The interface may replace spatial transitions with fades, remove parallax and looping effects, or make state changes immediate.",
+    "when": "Support across the entire product, not only in isolated components. Motion should remain purposeful and optional.",
+    "tradeoffs": [
+      "Improves comfort for people who prefer less motion.",
+      "Encourages clearer state design independent of animation.",
+      "Requires deliberate alternative states and testing."
+    ],
+    "accessibility": "Do not remove necessary status feedback. Preserve meaning and operability while reducing nonessential motion.",
+    "implementation": "On the web, use the prefers-reduced-motion media query. In native apps, read the platform accessibility setting.",
+    "related": [
+      "Motion Tokens",
+      "Success Pulse",
+      "Shared-Element Transition"
+    ],
+    "sources": [
+      {
+        "label": "W3C WCAG technique C39",
+        "url": "https://www.w3.org/WAI/WCAG22/Techniques/css/C39"
+      },
+      {
+        "label": "Apple Human Interface Guidelines: Motion",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/motion"
+      }
+    ]
+  },
+  {
+    "id": "motion-tokens",
+    "title": "Motion Tokens",
+    "category": "Design Systems",
+    "classification": "Established",
+    "aliases": [
+      "duration tokens",
+      "easing tokens",
+      "motion scale"
+    ],
+    "summary": "A shared set of named durations, easing curves, and spring presets that make motion consistent and maintainable.",
+    "behavior": "Components use semantic tokens such as quick, standard, expressive, and spatial rather than inventing unrelated timings.",
+    "when": "Use in any interface with repeated interaction patterns or multiple contributors.",
+    "tradeoffs": [
+      "Improves consistency and tuning.",
+      "Makes global motion changes easier.",
+      "Poor token design can flatten important differences between interaction types."
+    ],
+    "accessibility": "Define reduced-motion equivalents and avoid relying on duration to communicate essential state.",
+    "implementation": "Create a small token set for duration, easing, and spring parameters; document when each token is appropriate.",
+    "related": [
+      "Spring Physics",
+      "Staggered Animation",
+      "Reduced Motion"
+    ],
+    "sources": [
+      {
+        "label": "Material Design: Motion",
+        "url": "https://m3.material.io/styles/motion/overview"
+      }
+    ]
+  },
+  {
+    "id": "kebab-menu",
+    "title": "Kebab Menu",
+    "category": "Navigation & Menus",
+    "classification": "Established",
+    "aliases": [
+      "vertical ellipsis",
+      "three-dot menu",
+      "overflow menu"
+    ],
+    "summary": "A compact vertical three-dot control that reveals secondary actions for the current screen or item.",
+    "behavior": "Activation opens a menu of contextual commands. The menu should be anchored to the invoking control and dismiss predictably.",
+    "when": "Use for secondary actions that do not deserve permanent toolbar space. Keep high-priority or destructive actions discoverable and clearly labeled.",
+    "tradeoffs": [
+      "Conserves space.",
+      "Keeps related actions together.",
+      "Actions can be hidden from users who do not recognize the icon."
+    ],
+    "accessibility": "Give the control an accessible name such as “More options”; support keyboard activation and visible focus.",
+    "implementation": "Use a semantic button with an anchored menu, correct expanded state, Escape dismissal, and focus management.",
+    "related": [
+      "Meatballs Menu",
+      "Origin-Aware Menu",
+      "Progressive Disclosure"
+    ],
+    "sources": [
+      {
+        "label": "Material Design: Menus",
+        "url": "https://m3.material.io/components/menus/overview"
+      }
+    ]
+  },
+  {
+    "id": "swipe-actions",
+    "title": "Swipe Actions",
+    "category": "Gestures",
+    "classification": "Platform-specific",
+    "aliases": [
+      "swipe to reveal",
+      "gesture shortcuts"
+    ],
+    "summary": "A horizontal swipe on an item reveals or invokes contextual actions such as archive, delete, or mark as important.",
+    "behavior": "A directional gesture moves the row or reveals an action tray. Thresholds, velocity, and haptic feedback may determine whether the action commits.",
+    "when": "Use for frequent, reversible item-level actions. Do not make swipe the only way to reach an action.",
+    "tradeoffs": [
+      "Fast for practiced users.",
+      "Keeps lists visually clean.",
+      "Low discoverability and conflicts with system back gestures are common risks."
+    ],
+    "accessibility": "Provide equivalent visible menu actions and keyboard/screen-reader paths. Avoid destructive one-swipe commits without confirmation or undo.",
+    "implementation": "Use a gesture threshold, edge exclusion, clear action preview, and undo affordance. Teach the gesture once without blocking the workflow.",
+    "related": [
+      "Haptic Feedback",
+      "Undo Toast",
+      "Gesture Alternatives"
+    ],
+    "sources": [
+      {
+        "label": "Apple Human Interface Guidelines: Gestures",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/gestures"
+      },
+      {
+        "label": "Android accessibility principles",
+        "url": "https://developer.android.com/guide/topics/ui/accessibility"
+      }
+    ]
+  },
+  {
+    "id": "skeleton-handoff",
+    "title": "Skeleton Handoff",
+    "category": "Microinteractions",
+    "classification": "Emerging",
+    "aliases": [
+      "skeleton loading transition",
+      "placeholder handoff"
+    ],
+    "summary": "A placeholder layout transitions into loaded content while preserving the same visual structure and spatial positions.",
+    "behavior": "Skeleton shapes are replaced by real text, images, and controls with minimal layout shift. The transition may use a subtle fade or crossfade.",
+    "when": "Use when content structure is known before data arrives. Avoid skeletons for very short waits or unknown layouts.",
+    "tradeoffs": [
+      "Reduces perceived layout jump.",
+      "Communicates expected content structure.",
+      "Can falsely imply progress or create extra motion."
+    ],
+    "accessibility": "Expose loading status appropriately; do not announce every skeleton block as meaningful content.",
+    "implementation": "Reserve final dimensions, mark placeholders as decorative, then replace them with content while minimizing layout shift.",
+    "related": [
+      "Button-to-Progress",
+      "Staggered Animation",
+      "Perceived Performance"
+    ],
+    "sources": [
+      {
+        "label": "Web.dev: Optimize CLS",
+        "url": "https://web.dev/articles/optimize-cls"
+      }
+    ]
+  },
+  {
+    "id": "toggle-squash",
+    "title": "Toggle Squash",
+    "category": "Microinteractions",
+    "classification": "Emerging",
+    "aliases": [
+      "toggle compression",
+      "switch press feedback"
+    ],
+    "summary": "A toggle thumb or control briefly compresses or changes shape during activation, then settles into its new state.",
+    "behavior": "The control responds to touch-down with a small scale or shape change, then transitions to the selected state.",
+    "when": "Use for tactile polish on switches and compact controls. Keep the state change clear even when motion is disabled.",
+    "tradeoffs": [
+      "Adds tactile character.",
+      "Can make activation feel responsive.",
+      "Too much deformation harms clarity and can look playful in serious contexts."
+    ],
+    "accessibility": "State must be conveyed through semantics and position or label, not deformation alone.",
+    "implementation": "Use a small transform or shape change on press, followed by a restrained state transition. Keep hit area stable.",
+    "related": [
+      "Success Pulse",
+      "Haptic Feedback",
+      "Spring Physics"
+    ],
+    "sources": [
+      {
+        "label": "Apple Human Interface Guidelines: Motion",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/motion"
+      }
+    ]
+  },
+  {
+    "id": "magnetic-button",
+    "title": "Magnetic Button",
+    "category": "Microinteractions",
+    "classification": "Experimental",
+    "aliases": [
+      "magnetic hover",
+      "cursor attraction"
+    ],
+    "summary": "A button subtly shifts toward a nearby pointer, creating the illusion of magnetic attraction.",
+    "behavior": "The control follows pointer position within a limited radius and returns to rest when the pointer leaves.",
+    "when": "Use as a restrained desktop/web flourish on a small number of prominent controls. Avoid on touch-only devices or dense interfaces.",
+    "tradeoffs": [
+      "Can make a primary action feel playful and responsive.",
+      "Can distract or interfere with precise pointer targeting.",
+      "Requires careful pointer and reduced-motion handling."
+    ],
+    "accessibility": "Do not move the hit target unpredictably for keyboard or touch users. Disable or reduce the effect for reduced motion.",
+    "implementation": "Map pointer offset within a bounded radius to a small transform; reset on pointer leave and when the page loses focus.",
+    "related": [
+      "Fitts's Law",
+      "Spring Physics",
+      "Hover Feedback"
+    ],
+    "sources": [
+      {
+        "label": "Web.dev: Animations overview",
+        "url": "https://web.dev/articles/animations-overview"
+      }
+    ]
+  },
+  {
+    "id": "doherty-threshold",
+    "title": "Doherty Threshold",
+    "category": "UX & Attention",
+    "classification": "Research-backed",
+    "aliases": [
+      "400ms response threshold",
+      "computer response time"
+    ],
+    "summary": "A design heuristic that emphasizes keeping system response fast enough to maintain a productive interaction rhythm.",
+    "behavior": "The commonly cited threshold is around 400 milliseconds for a system response to feel continuous with user activity; it is a heuristic, not a universal hard limit.",
+    "when": "Use when evaluating perceived latency, feedback timing, and task flow. Immediate acknowledgement can help even when the full operation takes longer.",
+    "tradeoffs": [
+      "Highlights the cost of waiting and missing feedback.",
+      "Encourages early acknowledgement and perceived progress.",
+      "Should not be treated as a guarantee or universal stopwatch rule."
+    ],
+    "accessibility": "Do not force users to wait through decorative feedback. Provide clear status for longer operations and allow cancellation when possible.",
+    "implementation": "Acknowledge input promptly, then show meaningful progress if work continues. Keep decorative motion from delaying task completion.",
+    "related": [
+      "Button-to-Progress",
+      "Skeleton Handoff",
+      "Perceived Performance"
+    ],
+    "sources": [
+      {
+        "label": "Nielsen Norman Group: Response times",
+        "url": "https://www.nngroup.com/articles/response-times-3-important-limits/"
+      }
+    ]
+  }
+]
